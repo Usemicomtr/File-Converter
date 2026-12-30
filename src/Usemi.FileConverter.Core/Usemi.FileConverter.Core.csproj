@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Usemi.FileConverter.Core</RootNamespace>
+    <AssemblyName>Usemi.FileConverter.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

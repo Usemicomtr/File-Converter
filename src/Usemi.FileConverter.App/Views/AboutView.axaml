@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Usemi.FileConverter.App.ViewModels"
+             x:Class="Usemi.FileConverter.App.Views.AboutView"
+             x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="14">
+      <TextBlock Classes="pageTitle" Text="{Binding [about.title]}" />
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{Binding ProductName}" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Classes="muted" Text="{Binding VersionText}" />
+          <TextBlock Classes="muted" Text="{Binding PublisherText, StringFormat='Publisher: {0}'}" />
+          <TextBlock Classes="muted" Text="{Binding LicenseText, StringFormat='License: {0}'}" />
+          <TextBlock Classes="muted" Text="{Binding RuntimeText}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{Binding FfmpegVersionText, StringFormat='FFmpeg: {0}'}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{Binding FfprobeVersionText, StringFormat='FFprobe: {0}'}" TextWrapping="Wrap" />
+
+          <WrapPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="{Binding [about.githubButton]}" Command="{Binding OpenGitHubCommand}" Classes="accent" Margin="0,0,8,0" />
+            <Button Content="{Binding [about.docsButton]}" Command="{Binding OpenDocumentationCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="sectionTitle" Text="{Binding [about.thirdPartyTitle]}" />
+          <TextBlock Classes="muted" Text="• Avalonia UI (MIT License)" />
+          <TextBlock Classes="muted" Text="• FluentAvalonia (MIT License)" />
+          <TextBlock Classes="muted" Text="• CommunityToolkit.Mvvm (MIT License)" />
+          <TextBlock Classes="muted" Text="• Microsoft.Data.Sqlite / SQLite (MIT / Public Domain)" />
+          <TextBlock Classes="muted" Text="• Microsoft.Extensions.* (MIT License)" />
+          <TextBlock Classes="muted" Text="{Binding [about.ffmpegLicenseNote]}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

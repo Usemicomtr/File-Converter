@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Usemi.FileConverter.App.ViewModels"
+             x:Class="Usemi.FileConverter.App.Views.ConvertView"
+             x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="pageTitle" Text="{Binding [convert.title]}" />
+        <TextBlock Classes="muted" Text="{Binding [convert.subtitle]}" />
+      </StackPanel>
+
+      <!-- Action / Drop Zone -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <WrapPanel Orientation="Horizontal">
+            <Button Content="{Binding [convert.selectFiles]}" Click="OnSelectFilesClick" Margin="0,0,8,0" Classes="accent" />
+            <Button Content="{Binding [convert.selectFolder]}" Click="OnSelectFolderClick" Margin="0,0,8,0" />
+            <Button Content="{Binding [convert.clear]}" Command="{Binding ClearSelectedFilesCommand}" />
+          </WrapPanel>
+
+          <Border CornerRadius="6" BorderThickness="1" Padding="14"
+                  BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                  Background="{DynamicResource SubtleFillColorTransparentBrush}">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="muted" Text="{Binding [convert.dropHint]}" HorizontalAlignment="Center" />
+              <ListBox ItemsSource="{Binding SelectedFiles}"
+                       SelectedItem="{Binding ActiveFileInfo}"
+                       MaxHeight="180">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="4,2">
+                      <TextBlock Text="{Binding FileName}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="1" Text="{Binding Extension}" Margin="12,0" Opacity="0.7" />
+                      <TextBlock Grid.Column="2" Text="{Binding ResolutionDisplay}" Margin="12,0" Opacity="0.7" />
+                      <TextBlock Grid.Column="3" Text="{Binding FileSizeDisplay}" Opacity="0.7" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Conversion Settings & Media Info -->
+      <Grid ColumnDefinitions="*,320" ColumnSpacing="16">
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+              <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                <TextBlock Text="{Binding [convert.targetFormat]}" FontSize="12" Opacity="0.8" />
+                <ComboBox ItemsSource="{Binding AvailableFormats}" SelectedItem="{Binding TargetFormat}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                <TextBlock Text="{Binding [convert.quality]}" FontSize="12" Opacity="0.8" />
+                <ComboBox ItemsSource="{Binding AvailableQualityProfiles}" SelectedItem="{Binding SelectedQuality}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                <TextBlock Text="{Binding [convert.resolution]}" FontSize="12" Opacity="0.8" />
+                <ComboBox ItemsSource="{Binding AvailableResolutions}" SelectedItem="{Binding SelectedResolution}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                <TextBlock Text="{Binding [convert.fps]}" FontSize="12" Opacity="0.8" />
+                <ComboBox ItemsSource="{Binding AvailableFps}" SelectedItem="{Binding SelectedFps}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="0" Spacing="4">
+                <TextBlock Text="{Binding [convert.encoder]}" FontSize="12" Opacity="0.8" />
+                <ComboBox ItemsSource="{Binding AvailableEncoders}" SelectedItem="{Binding SelectedEncoder}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+              <StackPanel Grid.Row="2" Grid.Column="1" Spacing="4">
+                <TextBlock Text="{Binding [convert.outputFolder]}" FontSize="12" Opacity="0.8" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBox Text="{Binding OutputFolder}" Watermark="{Binding [convert.outputFolderPlaceholder]}" />
+                  <Button Grid.Column="1" Content="{Binding [convert.browse]}" Click="OnBrowseOutputClick" />
+                </Grid>
+              </StackPanel>
+            </Grid>
+
+            <WrapPanel Orientation="Horizontal">
+              <CheckBox Content="{Binding [convert.preserveMetadata]}" IsChecked="{Binding PreserveMetadata}" Margin="0,0,20,0" />
+              <CheckBox Content="{Binding [convert.extractAudio]}" IsChecked="{Binding ExtractAudioOnly}" />
+            </WrapPanel>
+
+            <Button Content="{Binding [convert.start]}"
+                    Command="{Binding StartConversionCommand}"
+                    Classes="accent"
+                    HorizontalAlignment="Left"
+                    Padding="24,10"
+                    FontWeight="SemiBold" />
+          </StackPanel>
+        </Border>
+
+        <!-- FFprobe Media Info Preview -->
+        <Border Grid.Column="1" Classes="card">
+          <StackPanel Spacing="6" IsVisible="{Binding ActiveFileInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <TextBlock Classes="sectionTitle" Text="{Binding [convert.mediaInfo]}" />
+            <TextBlock Text="{Binding ActiveFileInfo.FileName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.MediaType, StringFormat='Type: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.FileSizeDisplay, StringFormat='Size: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.DurationDisplay, StringFormat='Duration: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.ResolutionDisplay, StringFormat='Resolution: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.FrameRate, StringFormat='FPS: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.VideoCodec, StringFormat='Video Codec: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.AudioCodec, StringFormat='Audio Codec: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.AudioChannels, StringFormat='Channels: {0}'}" />
+            <TextBlock Classes="muted" Text="{Binding ActiveFileInfo.ColorInfo, StringFormat='Color: {0}'}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

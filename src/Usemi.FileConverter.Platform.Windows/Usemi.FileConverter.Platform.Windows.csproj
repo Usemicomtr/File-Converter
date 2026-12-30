@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Usemi.FileConverter.Platform.Windows</RootNamespace>
+    <AssemblyName>Usemi.FileConverter.Platform.Windows</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Usemi.FileConverter.Core\Usemi.FileConverter.Core.csproj" />
+  </ItemGroup>
+
+</Project>

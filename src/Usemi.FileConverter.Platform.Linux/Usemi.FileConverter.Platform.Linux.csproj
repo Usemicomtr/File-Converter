@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Usemi.FileConverter.Platform.Linux</RootNamespace>
+    <AssemblyName>Usemi.FileConverter.Platform.Linux</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Usemi.FileConverter.Core\Usemi.FileConverter.Core.csproj" />
+  </ItemGroup>
+</Project>

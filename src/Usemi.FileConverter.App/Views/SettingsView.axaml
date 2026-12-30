@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Usemi.FileConverter.App.ViewModels"
+             xmlns:deps="using:Usemi.FileConverter.Core.Dependencies"
+             x:Class="Usemi.FileConverter.App.Views.SettingsView"
+             x:DataType="vm:MainWindowViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="14">
+      <TextBlock Classes="pageTitle" Text="{Binding [settings.title]}" />
+
+      <!-- Appearance & Language -->
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="sectionTitle" Text="{Binding [settings.appearance]}" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{Binding [settings.theme]}" FontSize="12" Opacity="0.8" />
+              <ComboBox ItemsSource="{Binding AvailableThemes}" SelectedItem="{Binding SelectedTheme}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Text="{Binding [settings.language]}" FontSize="12" Opacity="0.8" />
+              <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding SelectedLanguage}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </Grid>
+          <CheckBox Content="{Binding [settings.enableAnimations]}" IsChecked="{Binding EnableAnimations}" Margin="0,4,0,0" />
+        </StackPanel>
+      </Border>
+
+      <!-- Conversion Defaults -->
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="sectionTitle" Text="{Binding [settings.conversion]}" />
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{Binding [settings.maxParallel]}" FontSize="12" Opacity="0.8" />
+              <NumericUpDown Minimum="1" Maximum="16" Value="{Binding MaxParallelJobs}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Text="{Binding [settings.defaultEncoder]}" FontSize="12" Opacity="0.8" />
+              <ComboBox ItemsSource="{Binding AvailableEncoders}" SelectedItem="{Binding SelectedEncoder}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Text="{Binding [settings.defaultQuality]}" FontSize="12" Opacity="0.8" />
+              <ComboBox ItemsSource="{Binding AvailableQualityProfiles}" SelectedItem="{Binding SelectedQuality}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- FFmpeg Dependencies -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="sectionTitle" Text="{Binding [settings.dependencies]}" />
+          <TextBlock Classes="muted" Text="{Binding DependencySourceText, StringFormat='Source: {0}'}" />
+          <TextBlock Classes="muted" Text="{Binding FfmpegVersionText, StringFormat='FFmpeg: {0}'}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{Binding FfprobeVersionText, StringFormat='FFprobe: {0}'}" TextWrapping="Wrap" />
+          <TextBox Text="{Binding CustomFfmpegPath}" Watermark="{Binding [settings.customFfmpeg]}" />
+          <TextBox Text="{Binding CustomFfprobePath}" Watermark="{Binding [settings.customFfprobe]}" />
+          <Button Content="{Binding [settings.verifyDeps]}" Command="{Binding RefreshDependenciesCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <!-- Hardware Encoders -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="sectionTitle" Text="Detected Hardware &amp; CPU Encoders" />
+          <ItemsControl ItemsSource="{Binding HardwareEncoders}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="deps:HardwareEncoderInfo">
+                <Grid ColumnDefinitions="140,120,120,Auto" Margin="0,2">
+                  <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                  <TextBlock Grid.Column="1" Text="{Binding Vendor}" Opacity="0.8" />
+                  <TextBlock Grid.Column="2" Text="{Binding Codec}" Opacity="0.8" />
+                  <TextBlock Grid.Column="3" Text="{Binding IsAvailable}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- OS Integration -->
+      <Border Classes="card" IsVisible="{Binding IsPlatformIntegrationSupported}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="sectionTitle" Text="{Binding [settings.integration]}" />
+          <TextBlock Classes="muted" Text="{Binding PlatformIntegrationName}" />
+          <WrapPanel Orientation="Horizontal">
+            <Button Content="{Binding [settings.registerMenu]}" Command="{Binding RegisterContextMenuCommand}" Margin="0,0,8,0" />
+            <Button Content="{Binding [settings.unregisterMenu]}" Command="{Binding UnregisterContextMenuCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="{Binding [settings.save]}" Command="{Binding SaveSettingsCommand}" Classes="accent" Margin="0,0,8,0" />
+        <Button Content="{Binding [settings.reset]}" Command="{Binding ResetSettingsCommand}" />
+      </WrapPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

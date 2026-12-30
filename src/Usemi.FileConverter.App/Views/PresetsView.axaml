@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Usemi.FileConverter.App.ViewModels"
+             xmlns:presets="using:Usemi.FileConverter.Core.Presets"
+             x:Class="Usemi.FileConverter.App.Views.PresetsView"
+             x:DataType="vm:MainWindowViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="pageTitle" Text="{Binding [presets.title]}" />
+      <TextBlock Classes="muted" Text="{Binding [presets.subtitle]}" />
+    </StackPanel>
+
+    <Border Grid.Row="1" Classes="card">
+      <Grid ColumnDefinitions="*,1.5*,Auto" ColumnSpacing="10">
+        <TextBox Text="{Binding NewPresetName}" Watermark="{Binding [presets.newName]}" />
+        <TextBox Grid.Column="1" Text="{Binding NewPresetDescription}" Watermark="{Binding [presets.newDescription]}" />
+        <Button Grid.Column="2" Content="{Binding [presets.create]}" Command="{Binding SaveCustomPresetCommand}" Classes="accent" />
+      </Grid>
+    </Border>
+
+    <ScrollViewer Grid.Row="2">
+      <ItemsControl ItemsSource="{Binding Presets}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="presets:ConversionPreset">
+            <Border Classes="card" Margin="0,0,0,8">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted" Text="{Binding Description}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <Button Content="Apply" Tag="{Binding}" Click="OnApplyPresetClick" />
+                  <Button Content="Delete" Tag="{Binding}" IsVisible="{Binding !IsBuiltIn}" Click="OnDeletePresetClick" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Usemi File Converter
+Comment=Lightweight cross-platform media converter
+Exec=/usr/bin/usemi-file-converter %F
+Icon=usemi-file-converter
+Terminal=false
+Type=Application
+Categories=AudioVideo;Utility;
+MimeType=video/mp4;video/x-matroska;video/quicktime;video/webm;audio/mpeg;audio/flac;audio/wav;image/png;image/jpeg;image/webp;
